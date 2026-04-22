@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${pageTitle}">Student Profile</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-content">
+            <div class="badge-row">
+                <span class="badge" th:text="${student.academicYear}">Angkatan 2020</span>
+                <span class="badge badge-accent" th:text="${student.gpaCategory}">Magna Cum Laude</span>
+            </div>
+
+            <div class="avatar-wrapper">
+                <img class="avatar" th:src="${student.profileImageUrl}" alt="Profile Photo" />
+                <div class="avatar-ring"></div>
+            </div>
+
+            <h1 class="hero-name" th:text="${student.name}">Jevlin Misael Chandra</h1>
+            <p class="hero-nim">
+                <span class="mono" th:text="${student.nim}">2086022510023</span>
+            </p>
+            <p class="hero-major" th:text="${student.major + ' · ' + student.university}">Informatics Engineering</p>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-value" th:text="${student.formattedGpa}">3.82</span>
+                    <span class="stat-label">GPA</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-card">
+                    <span class="stat-value" th:text="${student.semester}">4</span>
+                    <span class="stat-label">Semester</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-card">
+                    <span class="stat-value" th:text="${#lists.size(student.courses)}">6</span>
+                    <span class="stat-label">Courses</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Hello! I'm <strong th:text="${student.name}">Jevlin Misael Chandra</strong>, a passionate
+                        <em th:text="${student.major}">Informatics Engineering</em> student at
+                        <strong th:text="${student.university}">Universitas XYZ</strong>.
+                        I am dedicated to building meaningful software solutions and exploring the vast world
+                        of technology — from backend systems to elegant user interfaces.
+                    </p>
+                    <p>
+                        Currently in my <strong th:text="${student.semester + 'th'}">4th</strong> semester,
+                        I strive for academic excellence while actively developing my skills through
+                        hands-on projects, competitions, and continuous learning.
+                        My goal is to become a well-rounded software engineer who makes a real impact.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-icon">🏫</span>
+                        <div>
+                            <span class="info-label">Faculty</span>
+                            <span class="info-value" th:text="${student.faculty}">Faculty of Engineering</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">📧</span>
+                        <div>
+                            <span class="info-label">Email</span>
+                            <span class="info-value mono" th:text="${student.email}">email@student.ac.id</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <span class="info-label">Status</span>
+                            <span class="info-value" th:text="${student.gpaCategory}">Magna Cum Laude</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="section" id="courses">
+            <div class="section-header">
+                <h2 class="section-title">Current Courses</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="table-wrapper">
+                <table class="courses-table">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${student.courses}" class="table-row">
+                            <td class="mono" th:text="${course.code}">CS101</td>
+                            <td th:text="${course.name}">Introduction to Programming</td>
+                            <td class="center" th:text="${course.credits}">3</td>
+                            <td class="center">
+                                <span class="grade-badge" th:text="${course.grade}"
+                                      th:classappend="${course.grade.startsWith('A') ? ' grade-a' : ' grade-b'}">A</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Hobbies & Achievements Row -->
+        <div class="two-col-grid">
+
+            <!-- Hobbies Section -->
+            <section class="section" id="hobbies">
+                <div class="section-header">
+                    <h2 class="section-title">Interests & Hobbies</h2>
+                    <div class="section-line"></div>
+                </div>
+                <ul class="hobbies-list">
+                    <li class="hobby-item" th:each="hobby : ${student.hobbies}">
+                        <span class="hobby-dot"></span>
+                        <span th:text="${hobby}">Hobby</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Achievements Section -->
+            <section class="section" id="achievements">
+                <div class="section-header">
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="section-line"></div>
+                </div>
+                <ul class="achievements-list">
+                    <li class="achievement-item" th:each="ach : ${student.achievements}">
+                        <span class="ach-icon" th:text="${ach.icon}">🏆</span>
+                        <div class="ach-text">
+                            <span class="ach-title" th:text="${ach.title}">Achievement Title</span>
+                            <span class="ach-year" th:text="${ach.year}">2024</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+        </div>
+
+        <!-- GPA Visualizer Section -->
+        <section class="section" id="gpa-section">
+            <div class="section-header">
+                <h2 class="section-title">Academic Progress</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="gpa-visual">
+                <div class="gpa-bar-container">
+                    <div class="gpa-label-row">
+                        <span>GPA Progress</span>
+                        <span class="mono" th:text="${student.formattedGpa} + ' / 4.00'">3.82 / 4.00</span>
+                    </div>
+                    <div class="gpa-bar-track">
+                        <div class="gpa-bar-fill" th:style="'width: ' + ${student.gpa / 4.0 * 100} + '%'"></div>
+                    </div>
+                </div>
+                <p class="gpa-note">
+                    Academic standing: <strong th:text="${student.gpaCategory}">Magna Cum Laude</strong>
+                </p>
+                <button class="btn-primary" id="motivationBtn" onclick="showMotivation()">
+                    ✨ Get Motivation
+                </button>
+                <p class="motivation-text" id="motivationText"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            <span th:text="${student.name}">Jevlin Misael Chandra</span>
+            &nbsp;·&nbsp;
+            <span class="mono" th:text="${student.nim}">2086022510023</span>
+        </p>
+        <p class="footer-sub" th:text="${student.university + ' · ' + student.major}">Universitas XYZ</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
